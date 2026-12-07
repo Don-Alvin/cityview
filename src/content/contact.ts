@@ -1,10 +1,3 @@
-/**
- * CLAUDE.md: placeholders must be loud. Use TODO_PHONE, never
- * a plausible-looking fake number: a realistic dummy survives a
- * read-through and ships by accident, a loud one doesn't, and
- * check:placeholders greps for exactly this TODO_ prefix and fails the
- * build while any remain.
- */
 const phoneDisplay = "+254 725 913 100";
 const phoneNumber = phoneDisplay.replaceAll(" ", "");
 

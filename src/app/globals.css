@@ -15,15 +15,14 @@
   --action: #ff795f;
   --action-hover: light-dark(#f36b52, #ff917c);
   --action-ink: #171a19;
-  --glass: light-dark(rgb(248 249 247 / 77%), rgb(28 35 31 / 83%));
-  --glass-line: light-dark(rgb(255 255 255 / 83%), rgb(231 239 232 / 17%));
   --contact-shadow: light-dark(rgb(21 25 24 / 32%), rgb(0 0 0 / 72%));
   --backdrop: light-dark(rgb(21 25 24 / 48%), rgb(0 0 0 / 65%));
+  --site-width: 1200px;
   --contact-strip-height: 38px;
-  --gutter: 4vw;
+  --gutter: clamp(22px, 4vw, 38px);
   --column-gap: clamp(12px, 1.6vw, 26px);
-  --section-gap: clamp(140px, 11.5vw, 200px);
-  --page-space: clamp(54px, 7vw, 115px);
+  --section-gap: clamp(72px, 7vw, 104px);
+  --page-space: clamp(32px, 4.5vw, 64px);
   background: var(--paper);
   color: var(--ink);
   scroll-padding-top: 1rem;
@@ -41,6 +40,15 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+main {
+  max-width: var(--site-width);
+  margin-inline: auto;
+}
+
+main:has(> #home) {
+  max-width: none;
 }
 
 :focus-visible {
@@ -165,8 +173,8 @@ body {
   :root {
     --gutter: clamp(15px, 4vw, 26px);
     --column-gap: 8px;
-    --section-gap: 88px;
-    --page-space: 44px;
+    --section-gap: 56px;
+    --page-space: 30px;
   }
 
   .site-action { padding-inline: 14px; }

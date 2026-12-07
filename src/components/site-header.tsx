@@ -67,18 +67,20 @@ export function SiteHeader({ pathname }: { pathname: string }) {
   return (
     <>
       <header>
-        <address className={`site-grid ${styles.contactStrip}`} aria-label="Contact details">
-          <div className={styles.contactStripLinks}>
-            <a href={whatsappLink()}>WhatsApp</a>
-            {hasContactPhone && (
-              <>
-                <span aria-hidden="true">/</span>
-                <a href={contact.phoneHref}>Call {contact.phoneDisplay}</a>
-              </>
-            )}
-          </div>
-          <span className={styles.contactStripLocation}>{contact.addressLocality}, Kenya</span>
-        </address>
+        <div className={styles.contactBar}>
+          <address className={`site-grid ${styles.contactStrip}`} aria-label="Contact details">
+            <div className={styles.contactStripLinks}>
+              <a href={whatsappLink()}>WhatsApp</a>
+              {hasContactPhone && (
+                <>
+                  <span aria-hidden="true">/</span>
+                  <a href={contact.phoneHref}>Call {contact.phoneDisplay}</a>
+                </>
+              )}
+            </div>
+            <span className={styles.contactStripLocation}>{contact.addressLocality}, Kenya</span>
+          </address>
+        </div>
         <div className={`site-grid ${styles.header}`}>
           <Brand pathname={pathname} />
           <nav className={styles.desktopNav} aria-label="Main navigation">

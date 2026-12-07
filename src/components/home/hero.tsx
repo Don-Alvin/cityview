@@ -14,10 +14,14 @@ const studioFacts = [
 export function Hero() {
   return (
     <section id="home" className={styles.hero} aria-labelledby="hero-title">
+      <CityBackdrop eager />
+      <div className={styles.heroIntro}>
+        <h1 id="hero-title">Printing and branding in Kisumu</h1>
+        <p>We make business cards, shop signs, branded apparel and custom packaging for businesses and events.</p>
+      </div>
       <div className={styles.heroStage}>
-        <CityBackdrop eager />
-        <h1 id="hero-title" className={styles.heroTitle} aria-label="CityView Printers">CityView</h1>
-        <figure className={styles.heroCutout}>
+        <p className={styles.heroWordmark} aria-hidden="true">CityView</p>
+        <div className={styles.heroCutout}>
           <span className={styles.contactShadow} aria-hidden="true" />
           <div className={styles.floatingCutout}>
             <Image
@@ -25,12 +29,12 @@ export function Hero() {
               alt="Studio mockup of a branded canvas tote, packaging, brochure and business cards"
               fill
               preload
-              sizes="(max-width: 760px) 43vw, (max-width: 1170px) 34vw, 405px"
+              sizes="(max-width: 760px) min(65vw, 341px), min(45vw, 449px)"
               className={styles.cutoutImage}
             />
-            <span className={styles.lightSweep} aria-hidden="true" />
+            <span className={styles.cutoutLighting} aria-hidden="true" />
           </div>
-        </figure>
+        </div>
         <dl className={`site-grid ${styles.cornerFacts}`}>
           {studioFacts.map(({ label, value }) => (
             <div key={label}>
@@ -41,7 +45,6 @@ export function Hero() {
         </dl>
       </div>
       <div className={styles.dock}>
-        <span>Printing, branding and signage</span>
         <Link href="/quote" className="site-action">Start your project</Link>
       </div>
     </section>
