@@ -1,0 +1,77 @@
+.cards {
+  row-gap: var(--column-gap);
+}
+
+.card {
+  grid-column: span 6;
+  min-width: 0;
+}
+
+.cardLink {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.cardLink:is(:hover, :focus-visible) {
+  border-color: var(--action);
+}
+
+.cardLink:is(:hover, :focus-visible) span {
+  text-decoration-thickness: 2px;
+}
+
+.image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.75;
+  border-radius: 7px 7px 0 0;
+}
+
+.image img {
+  object-fit: cover;
+}
+
+.image[data-service="commercial-printing"] img {
+  object-position: center 40%;
+}
+
+.copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px;
+}
+
+.copy :is(h2, h3) {
+  font-size: clamp(1.25rem, 2.1vw, 1.5rem);
+  font-weight: 550;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.copy p {
+  margin-block-end: 4px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.copy span {
+  margin-block-start: auto;
+}
+
+@media (min-width: 1024px) {
+  .card { grid-column: span 3; }
+}
+
+@media (max-width: 640px) {
+  .cards { row-gap: 14px; }
+  .card { grid-column: 1 / -1; }
+}

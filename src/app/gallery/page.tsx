@@ -8,30 +8,43 @@ import { getService, services } from "@/content/services";
 import styles from "../editorial.module.css";
 
 const categories = [{ slug: undefined, title: "All" }, ...services];
+const photosPerPage = 10;
 
-function getCategory(value: string | string[] | undefined) {
-  return typeof value === "string" ? getService(value) : undefined;
+function getGallery({ category: filter, page }: Awaited<PageProps<"/gallery">["searchParams"]>) {
+  const category = typeof filter === "string" ? getService(filter) : undefined;
+  const photos = category
+    ? galleryPhotos.filter((photo) => photo.category === category.slug)
+    : galleryPhotos;
+  const pageCount = Math.max(1, Math.ceil(photos.length / photosPerPage));
+  const requestedPage = typeof page === "string" && /^[1-9]\d*$/.test(page) ? Number(page) : 1;
+  const currentPage = Math.min(requestedPage, pageCount);
+
+  return { category, photos, pageCount, currentPage };
 }
 
-function galleryHref(slug?: string) {
-  return slug ? `/gallery?category=${slug}` : "/gallery";
+function galleryHref(slug?: string, page = 1) {
+  const params = new URLSearchParams();
+  if (slug) params.set("category", slug);
+  if (page > 1) params.set("page", String(page));
+  const query = params.toString();
+  return query ? `/gallery?${query}` : "/gallery";
 }
 
 export async function generateMetadata({ searchParams }: PageProps<"/gallery">): Promise<Metadata> {
-  const category = getCategory((await searchParams).category);
+  const { category, currentPage } = getGallery(await searchParams);
   return {
     title: category ? `${category.title} Gallery` : "Gallery",
     description:
       "See CityView Printers' commercial printing, signage, branded merchandise and packaging work in Kisumu.",
-    alternates: { canonical: galleryHref(category?.slug) },
+    alternates: { canonical: galleryHref(category?.slug, currentPage) },
   };
 }
 
 export default async function GalleryPage({ searchParams }: PageProps<"/gallery">) {
-  const category = getCategory((await searchParams).category);
-  const photos = category
-    ? galleryPhotos.filter((photo) => photo.category === category.slug)
-    : galleryPhotos;
+  const { category, photos, pageCount, currentPage } = getGallery(await searchParams);
+  const start = (currentPage - 1) * photosPerPage;
+  const visiblePhotos = photos.slice(start, start + photosPerPage);
+  const photoCount = `${photos.length} ${photos.length === 1 ? "photo" : "photos"}`;
 
   return (
     <>
@@ -54,11 +67,13 @@ export default async function GalleryPage({ searchParams }: PageProps<"/gallery"
         <p id="gallery-photos" tabIndex={-1} className={styles.galleryCount} aria-live="polite">
           {photos.length === 0
             ? "Photos for this service are coming soon."
-            : `${photos.length} ${photos.length === 1 ? "photo" : "photos"}`}
+            : pageCount > 1
+              ? `Showing ${start + 1}–${start + visiblePhotos.length} of ${photoCount}`
+              : photoCount}
         </p>
         {photos.length > 0 && (
           <ul aria-label={category ? `${category.title} photos` : "All project photos"} role="list" className={`site-grid ${styles.photoGrid}`}>
-            {photos.map(({ file, alt, width, height }, index) => (
+            {visiblePhotos.map(({ file, alt, width, height }, index) => (
               <li key={file}>
                 <Image
                   src={`/gallery/${encodeURIComponent(file)}`}
@@ -72,6 +87,34 @@ export default async function GalleryPage({ searchParams }: PageProps<"/gallery"
               </li>
             ))}
           </ul>
+        )}
+        {pageCount > 1 && (
+          <nav className={styles.galleryPagination} aria-label="Gallery pagination">
+            {currentPage > 1 && (
+              <Link href={`${galleryHref(category?.slug, currentPage - 1)}#gallery-photos`}>
+                Previous
+              </Link>
+            )}
+            {Array.from({ length: pageCount }, (_, index) => {
+              const page = index + 1;
+              return page === currentPage ? (
+                <span key={page} aria-label={`Page ${page}`} aria-current="page">{page}</span>
+              ) : (
+                <Link
+                  key={page}
+                  href={`${galleryHref(category?.slug, page)}#gallery-photos`}
+                  aria-label={`Page ${page}`}
+                >
+                  {page}
+                </Link>
+              );
+            })}
+            {currentPage < pageCount && (
+              <Link href={`${galleryHref(category?.slug, currentPage + 1)}#gallery-photos`}>
+                Next
+              </Link>
+            )}
+          </nav>
         )}
       </section>
     </>

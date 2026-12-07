@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PriceFrom } from "@/components/price-from";
+import site from "@/components/site.module.css";
 import { services } from "@/content/services";
 import styles from "./home.module.css";
 
@@ -11,7 +12,7 @@ export function Services() {
       className={`site-grid section-gap ${styles.tableSection}`}
     >
       <div className={styles.tableTitle}>
-        <h2 id="services-title">Get a quote by service</h2>
+        <h2 id="services-title" className={site.sectionTitle}>Get a quote by service</h2>
         <Link href="/services" className="text-link">View all services</Link>
       </div>
       <div className={styles.tableData}>

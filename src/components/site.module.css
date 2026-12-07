@@ -1,9 +1,19 @@
-.contactStrip {
-  min-height: var(--contact-strip-height);
-  align-items: center;
-  padding-block: 3px;
+.contactBar {
   border-block-end: 1px solid var(--line);
   background: var(--field);
+}
+
+.contactStrip,
+.header,
+.footerGrid {
+  max-width: var(--site-width);
+  margin-inline: auto;
+}
+
+.contactStrip {
+  min-height: calc(var(--contact-strip-height) - 1px);
+  align-items: center;
+  padding-block: 3px;
   color: var(--ink);
   font-size: clamp(0.95rem, 1.15vw, 1.0625rem);
   font-style: normal;
@@ -41,7 +51,7 @@
 }
 
 .header {
-  min-height: 76px;
+  min-height: 66px;
   align-items: center;
   font-size: 0.93rem;
   font-weight: 500;
@@ -212,7 +222,7 @@
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  padding-block-start: clamp(55px, 7vw, 105px);
+  padding-block-start: clamp(28px, 4vw, 56px);
 }
 
 .footer .cityBackdrop::after {
@@ -236,14 +246,14 @@
 
 .footerCopy h2,
 .sectionTitle {
-  font-size: clamp(32px, 4vw, 58px);
+  font-size: clamp(1.75rem, 3.4vw, 2.875rem);
   font-weight: 550;
   line-height: 1;
   letter-spacing: -0.05em;
 }
 
 .footerCopy h2 {
-  font-size: clamp(28px, 3vw, 44px);
+  font-size: clamp(1.65rem, 2.7vw, 2.375rem);
 }
 
 .footerActions {
@@ -272,9 +282,9 @@
 
 .wordmark {
   width: max-content;
-  margin: clamp(40px, 6vw, 100px) auto 0;
+  margin: clamp(26px, 4vw, 60px) auto 0;
   padding-block-end: 0.16em;
-  font-size: 24vw;
+  font-size: min(24vw, 288px);
   font-weight: 900;
   line-height: 0.83;
   letter-spacing: -0.053em;
@@ -287,9 +297,9 @@
 
 .pageTitle {
   max-width: 13ch;
-  font-size: clamp(3rem, 8.6vw, 8.75rem);
+  font-size: clamp(2.5rem, 6.1vw, 5.5rem);
   font-weight: 650;
-  line-height: 0.9;
+  line-height: 0.96;
   letter-spacing: -0.065em;
   overflow-wrap: break-word;
 }
@@ -301,8 +311,8 @@
 .introCopy,
 .prose {
   color: var(--muted);
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
-  line-height: 1.55;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.5;
 }
 
 .introCopy {
@@ -311,7 +321,7 @@
 }
 
 .pageLead {
-  margin-block-start: clamp(45px, 7vw, 100px);
+  margin-block-start: clamp(28px, 4vw, 58px);
 }
 
 .quoteDialog {
@@ -360,7 +370,7 @@
   .contactStripLinks { grid-column: 1 / -1; }
   .contactStripLocation { display: none; }
 
-  .header { min-height: 64px; }
+  .header { min-height: 60px; }
   .header > .brand { grid-column: 1 / span 8; }
   .headerControls { grid-column: 9 / -1; }
   .desktopNav { display: none; }
@@ -389,12 +399,12 @@
     margin-block-start: 0;
   }
 
-  .wordmark { margin-block-start: 42px; }
+  .wordmark { margin-block-start: 28px; }
 
-  .pageIntro { row-gap: 20px; }
+  .pageIntro { row-gap: 14px; }
   .pageIntro .pageTitle,
   .introCopy { grid-column: 1 / -1; }
-  .pageTitle { font-size: clamp(2.85rem, 10.5vw, 5.6rem); }
+  .pageTitle { font-size: clamp(2.35rem, 8.8vw, 3.75rem); }
 }
 
 @media (max-width: 400px) {
