@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { logoBackground, logoSrc } from "@/components/brand-images";
 
 export const alt = "CityView Printers, print, branding and signage in Kisumu";
 export const size = { width: 1200, height: 630 };
@@ -13,13 +14,11 @@ export const contentType = "image/png";
  * about text rendered into images, after a mockup once shipped with
  * "TOMORIROW" printed on a bag).
  *
- * Satori does not resolve CSS custom properties. Keep these values in
- * sync with the brand tokens in globals.css and the site icons.
+ * Satori does not resolve CSS custom properties. Keep the red in sync
+ * with the action colour in globals.css.
  */
 const BRAND_DEEP = "#0d2444";
-const BRAND = "#d12f44";
-
-const bars = [30, 52, 72, 42];
+const BRAND = "#eb3237";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -29,46 +28,26 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
           justifyContent: "space-between",
+          alignItems: "center",
           background: BRAND_DEEP,
           color: "#ffffff",
           padding: "72px 80px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "flex-end", gap: 14 }}>
-          <div style={{ display: "flex", alignItems: "flex-end", gap: 6 }}>
-            {bars.map((height) => (
-              <div key={height} style={{ width: 14, height, background: BRAND }} />
-            ))}
+        <div style={{ display: "flex", flexDirection: "column", gap: 34 }}>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 76, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
+            <div>Print, branding</div>
+            <div>and signage.</div>
           </div>
-          <div
-            style={{
-              fontSize: 44,
-              fontWeight: 500,
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              lineHeight: 1,
-            }}
-          >
-            CityView
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <div style={{ width: 64, height: 4, background: BRAND }} />
+            <div style={{ fontSize: 30 }}>Kisumu, Kenya</div>
           </div>
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 96, lineHeight: 1.05, letterSpacing: "-0.03em", display: "flex" }}>
-            Print, branding
-          </div>
-          <div style={{ fontSize: 96, lineHeight: 1.05, letterSpacing: "-0.03em", display: "flex" }}>
-            and signage.
-          </div>
-        </div>
-
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ width: 64, height: 4, background: BRAND }} />
-          <div style={{ fontSize: 30, letterSpacing: "0.12em", textTransform: "uppercase" }}>
-            Kisumu, Kenya
-          </div>
+        <div style={{ display: "flex", padding: 24, borderRadius: 12, background: logoBackground }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse embeds the supplied logo. */}
+          <img src={logoSrc} width={268} height={226} alt="City View Branding and Printers" />
         </div>
       </div>
     ),

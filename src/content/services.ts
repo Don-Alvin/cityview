@@ -17,16 +17,6 @@ export type Service = {
   priceFrom?: number;
 };
 
-/**
- * Slugs, titles and teasers match IMPLEMENTATION.md's routes list and
- * final_design.html's service rows exactly. The product lists below are
- * written for this pass, not given anywhere in the mockup (it's a
- * single-page site with one-line teasers, no service detail pages), so
- * they're the same kind of placeholder-but-real content as the old
- * three-service list before it: CHECKLIST.md's "Service list confirmed
- * as four" and "Capability claims verified" pre-launch items cover
- * confirming these are actually right, not inventing new ones later.
- */
 export const services: Service[] = [
   {
     slug: "commercial-printing",
@@ -40,14 +30,18 @@ export const services: Service[] = [
     metaDescription:
       "CityView Printers produces business cards, flyers, brochures, booklets and office stationery in Kisumu.",
     intro:
-      "We print materials for promotions, events and everyday business, from flyers and brochures to menus and stationery.",
+      "We design flyers and print materials for promotions, events and everyday business. We also print photos and offer picture framing.",
     products: [
       "Business cards",
-      "Flyers and leaflets",
-      "Brochures and booklets",
+      "Flyer design and printing",
+      "Brochures, leaflets and booklets",
       "Letterheads and envelopes",
       "Menus and presentation materials",
-      "Stickers and labels",
+      "Sticker and label printing",
+      "Reflective and transparent sticker printing",
+      "Photo paper printing and picture framing",
+      "Name tags and door tags",
+      "Stamps",
     ],
   },
   {
@@ -62,12 +56,17 @@ export const services: Service[] = [
     metaDescription:
       "CityView Printers makes shopfront signs, roll-up banners, vehicle graphics and event displays in Kisumu.",
     intro:
-      "We make signs for shops and offices, graphics for vehicles and windows, and branded displays for events.",
+      "We create logos and mockups. We also make signs, banners, event displays and graphics for vehicles and windows.",
     products: [
-      "Shopfront and indoor signage",
-      "Roll-up banners and event displays",
+      "Logo design and mockups",
+      "2D and 3D signage for shopfronts and interiors",
+      "Banner printing, including roll-up banners",
+      "Teardrop flags and pop-up event displays",
       "Vehicle branding and window graphics",
-      "Pull-up and pop-up stands",
+      "One-way vision printing",
+      "Blueback printing",
+      "UV printing",
+      "Light boxes",
       "Directional and safety signage",
     ],
   },
@@ -86,9 +85,10 @@ export const services: Service[] = [
       "Put your logo or artwork on clothing and merchandise for your team, event or promotion.",
     products: [
       "Branded T-shirts and workwear",
+      "Direct-to-film (DTF) printing",
       "Caps and headwear",
       "Tote bags",
-      "Mugs and drinkware",
+      "Mug printing and branded drinkware",
       "Notebooks and promotional gifts",
     ],
   },

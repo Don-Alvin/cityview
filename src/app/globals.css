@@ -12,9 +12,9 @@
   --line: light-dark(#b7bdb9, #434b46);
   --field-line: light-dark(#7c8780, #75847b);
   --field: light-dark(#f8f9f7, #1e2521);
-  --action: #ff795f;
-  --action-hover: light-dark(#f36b52, #ff917c);
-  --action-ink: #171a19;
+  --action: #eb3237;
+  --action-hover: #c82127;
+  --action-ink: #110a0a;
   --contact-shadow: light-dark(rgb(21 25 24 / 32%), rgb(0 0 0 / 72%));
   --backdrop: light-dark(rgb(21 25 24 / 48%), rgb(0 0 0 / 65%));
   --site-width: 1200px;
@@ -112,6 +112,7 @@ main:has(> #home) {
 
 .site-action:hover {
   background: var(--action-hover);
+  color: #fff;
 }
 
 .site-action:disabled {

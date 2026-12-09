@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { contact, hasContactPhone, whatsappLink } from "@/content/contact";
 import { mainNavigation } from "@/content/site";
@@ -16,11 +17,7 @@ function Brand({ pathname, onClick }: { pathname: string; onClick?: () => void }
       aria-current={pathname === "/" ? "page" : undefined}
       onClick={onClick}
     >
-      <span aria-hidden="true" className={styles.brandMark}>
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
-          <path d="M0 12h3.5v8H0zm5.5-6H9v14H5.5zM11 0h3.5v20H11zm5.5 8H20v12h-3.5z" />
-        </svg>
-      </span>
+      <Image src="/icon" alt="" width={38} height={38} loading="eager" unoptimized className={styles.brandMark} />
       CityView Printers
     </Link>
   );
