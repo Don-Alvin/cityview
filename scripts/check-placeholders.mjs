@@ -53,7 +53,7 @@ for (const root of ROOTS) {
 // contact details and placeholder opening hours cannot reach Google. That
 // clears itself automatically when the real values land, with no second
 // switch to remember.
-const FAIL_ON_PLACEHOLDERS = false;
+const FAIL_ON_PLACEHOLDERS = true;
 
 if (hits.length > 0) {
   const log = FAIL_ON_PLACEHOLDERS ? console.error : console.warn;

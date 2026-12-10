@@ -6,10 +6,10 @@ export const contact = {
   phoneHref: `tel:${phoneNumber}`,
   whatsappNumber: phoneNumber.slice(1),
   /** Human-readable, e.g. "Mon-Sat, 8am-6pm". Shown in the footer and on /contact. */
-  hoursDisplay: "TODO_HOURS",
+  hoursDisplay: "Monday to Saturday, 8 am to 6 pm",
   /** schema.org PostalAddress/OpeningHours format, e.g. "Mo-Sa 08:00-18:00". */
-  openingHours: "TODO_HOURS",
-  streetAddress: "TODO_ADDRESS",
+  openingHours: "Mo-Sa 08:00-18:00",
+  streetAddress: "Harleys Building, Oginga Odinga Street",
   addressLocality: "Kisumu",
   addressCountry: "KE",
   businessName: "CityView Printers",
@@ -24,21 +24,16 @@ export const hasContactPhone = hasContactDetail(contact.phoneDisplay) && hasCont
 // The site stays out of search while the studio's contact details are pending.
 export const hasPlaceholderContact = Object.values(contact).some((value) => !hasContactDetail(value));
 
-/**
- * A search-query maps link degrades sensibly without a confirmed
- * address or pinned coordinates: it finds the business by name once
- * it's listed, and just shows the general area until then.
- */
+const mapsQuery = encodeURIComponent(
+  `${hasContactDetail(contact.streetAddress) ? contact.streetAddress : contact.businessName}, ${contact.addressLocality}`,
+);
+
 export function mapsLink() {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${contact.businessName}, ${contact.addressLocality}`,
-  )}`;
+  return `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 }
 
 export function mapsEmbedSrc() {
-  return `https://www.google.com/maps?q=${encodeURIComponent(
-    `${contact.businessName}, ${contact.addressLocality}`,
-  )}&output=embed`;
+  return `https://www.google.com/maps?q=${mapsQuery}&output=embed`;
 }
 
 /**
